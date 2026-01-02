@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Influx AI — Ease built for you</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+
+section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+
+/* ----------------------
+   Base + Background
+   ---------------------- */
+:root{
+  --accent:#00d4ff;
+  --bg-dark:#060b17;
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.09);
+  --card-glow: 0 12px 40px rgba(0,212,255,0.12);
+  --card-glow-strong: 0 20px 60px rgba(0,212,255,0.16);
+  --muted: #cfefff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg-dark);color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+body{
+  /* background image (placed in images/websitebg.jfif) */
+  background: url('images/websitebg.jfif') no-repeat center center fixed;
+  background-size: cover;
+  /* fallback gradient */
+  background-color: var(--bg-dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* subtle parallax overlay to darken + give depth */
+.bg-overlay{
+  position:fixed; left:0; top:0; width:100%; height:100%; background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.65)); z-index:0; pointer-events:none;
+  transition:opacity .6s ease;
+}
+
+/* -----------------------------
+   Laptop Screen Animation Area
+------------------------------ */
+.laptop-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 100px 0;
+  position: relative;
+  z-index: 5;
+}
+
+.laptop {
+  width: 480px;
+  height: 310px;
+  background: #111;
+  border-radius: 12px;
+  border: 2px solid #440f81;
+  box-shadow: 0 0 40px rgba(0, 191, 255, 0.3);
+  position: relative;
+}
+
+.screen {
+  width: 90%;
+  height: 70%;
+  background: #0a0a0a;
+  border-radius: 8px;
+  margin: 20px auto;
+  padding: 15px;
+  font-family: 'Courier New', monospace;
+  color: #00ffea;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.keyboard {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 35px;
+  border: 2px solid #440f81;
+  border-radius: 0 0 10px 10px;
+  border-top: 2px solid #00bfff;
+}
+
+ 
+
+/* Typing effect */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+
+/* custom cursor */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,212,255,0.95);
+  box-shadow: 0 0 20px rgba(0,212,255,0.65), 0 0 6px rgba(0,212,255,0.5);
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: transform .12s ease, opacity .12s ease;
+  opacity: .9;
+}
+.cursor--outline {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(0,212,255,0.28);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.06);
+  transition: transform .18s ease, opacity .18s ease;
+}
+/* small trail using pseudo elements (CSS-only) */
+.cursor-trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0,212,255,0.6);
+  mix-blend-mode: screen;
+  filter: blur(4px);
+  opacity: .9;
+}
+
+/* ----------------------
+   Navbar
+   ---------------------- */
+nav{
+  position:sticky; top:12px; z-index:60; display:flex; align-items:center; justify-content:space-between;
+  margin: 0 18px;
+  padding:10px 18px; backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(2,8,18,0.55), rgba(2,8,18,0.35));
+  border-radius: 12px;
+  border: 1px solid rgba(0,212,255,0.06);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+.logo-area{display:flex; align-items:center; gap:12px;}
+.logo-area img{height:56px; border-radius:10px; box-shadow: 0 8px 26px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03);}
+.logo-area h1{font-size:20px; margin:0; color:var(--accent); font-weight:800; letter-spacing:0.4px;}
+nav ul{display:flex; gap:14px; list-style:none; margin:0; padding:0; align-items:center;}
+nav ul a{color:var(--muted); text-decoration:none; font-weight:700; padding:8px 12px; border-radius:10px; transition:all .18s cubic-bezier(.2,.9,.3,1); display:inline-block;}
+nav ul a:hover{color:#000; background:var(--accent); transform:translateY(-3px); box-shadow:var(--card-glow);}
+
+/* hamburger for mobile */
+.menu-toggle{display:none; font-size:22px; color:#fff; cursor:pointer; background:transparent; border:none;}
+@media (max-width:920px){
+  nav ul{display:none;}
+  .menu-toggle{display:block;}
+}
+
+/* Overlay menu (mobile) */
+#navOverlay{display:flex;flex-direction:column;justify-content:center;align-items:center;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.92);width:360px;height:520px;background:rgba(2,6,14,0.98);border:1px solid rgba(0,212,255,0.14);box-shadow:0 0 40px rgba(0,212,255,0.12);border-radius:16px;z-index:200;opacity:0;visibility:hidden;transition:all 0.22s ease;}
+#navOverlay.active{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);}
+#navOverlay a{font-size:18px;margin:12px 0;color:#cfefff;text-decoration:none;font-weight:800;}
+#closeMenu{position:absolute;top:10px;right:12px;font-size:22px;color:white;cursor:pointer;}
+
+/* ----------------------
+   Header / Hero
+   ---------------------- */
+
+header{ position:relative; z-index:10; padding:110px 20px 60px; text-align:center; max-width:1200px; margin:0 auto; }
+.header-inner{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:14px; border:1px solid rgba(0,212,255,0.06); backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.6);}
+header h1{ font-size:3.2rem; margin:0; color:var(--accent); font-weight:900; animation: float 6s ease-in-out infinite; text-shadow:0 6px 30px rgba(0,212,255,0.08); line-height:1.02; }
+header p{ margin-top:12px; color:#cfefff; font-size:1.05rem; opacity:0.95;}
+
+
+
+
+/* floating */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* subtle header CTA */
+.header-cta{margin-top:16px;display:inline-flex;gap:12px;align-items:center;}
+.btn-primary{background:var(--accent); color:#000; padding:10px 16px; border-radius:10px; font-weight:800; border:none; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; box-shadow: var(--card-glow);}
+.btn-primary:hover{transform:translateY(-4px); box-shadow: var(--card-glow-strong);}
+
+/* ----------------------
+   Sections / Cards
+   ---------------------- */
+.page{position:relative; z-index:10; min-height:100vh; padding-bottom:100px;}
+section{padding:60px 20px; text-align:center; position:relative; z-index:10;}
+.section-inner{max-width:1100px; margin:0 auto; text-align:left;}
+
+/* glass card */
+.info-box, .card, .service-box, .project-box, .tool-box, .contact-card{
+  background:var(--glass);
+  border:1px solid rgba(0,212,255,0.09);
+  border-radius:12px;
+  padding:20px;
+  backdrop-filter:blur(6px);
+  color:#e9f9ff;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease, border-color .28s ease;
+  will-change: transform, box-shadow;
+}
+.info-box:hover, .service-box:hover, .project-box:hover, .tool-box:hover, .member:hover, .contact-card:hover{
+  transform: translateY(-10px);
+  box-shadow: var(--card-glow-strong);
+  border-color: rgba(0,212,255,0.18);
+}
+
+/* glow outline on focus/hover for keyboard accessibility */
+.service-box:focus, .service-box:hover, .project-box:focus, .project-box:hover, .tool-box:focus, .tool-box:hover {
+  outline: none;
+  box-shadow: 0 20px 60px rgba(0,212,255,0.10), 0 0 0 6px rgba(0,212,255,0.02);
+}
+
+/* headings */
+h2{font-size:2rem; margin-bottom:16px; color:var(--accent);}
+
+/* layout grids */
+.mission-vision{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:18px;}
+.mv-box{width:360px; text-align:left; background:rgba(255,255,255,0.03); border-radius:12px; padding:18px; border:1px solid rgba(0,212,255,0.06);}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:18px;}
+.member{width:250px;background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;text-align:center;backdrop-filter:blur(4px);border:1px solid rgba(0,212,255,0.06); transition: transform .25s, box-shadow .25s, border-color .25s;}
+.member:hover{transform: translateY(-10px) scale(1.02); box-shadow: var(--card-glow); border-color: rgba(0,212,255,0.12);}
+.member img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:12px;}
+.member h3{margin:8px 0 4px;color:var(--accent);}
+.member p{color:#cfefff;font-size:0.95rem;}
+.social-links a{color:var(--accent);margin:0 6px;font-size:18px;text-decoration:none;}
+
+/* services/tools/portfolio grids */
+.services,.portfolio,.tools-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:18px;}
+.service-box,.project-box,.tool-box{width:240px;background:rgba(255,255,255,0.04);border-radius:12px;padding:16px;text-align:left;border:1px solid rgba(0,212,255,0.08); transition:transform .25s, box-shadow .25s, border-color .25s;}
+.service-box:hover,.project-box:hover,.tool-box:hover{transform:translateY(-8px); box-shadow:var(--card-glow); border-color: rgba(0,212,255,0.12);}
+
+/* card "glow" highlight for mouse focus */
+.service-box:hover::after, .project-box:hover::after, .tool-box:hover::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* contact area */
+#contact{padding:70px 20px 120px; background: linear-gradient(180deg, rgba(0,0,0,0.06), transparent); border-top:1px solid rgba(0,212,255,0.06);}
+.contact-wrap{max-width:1000px;margin:30px auto;display:flex;gap:30px;flex-wrap:wrap;align-items:stretch;}
+.contact-card{flex:1;min-width:300px;padding:22px;}
+.contact-card h3{color:var(--accent);margin-top:0;}
+.contact-card .detail{display:flex;align-items:center;gap:10px;margin:10px 0;color:#bdefff;}
+.contact-card .detail i{color:var(--accent);}
+
+/* form */
+#contact form{display:flex;flex-direction:column;gap:12px;background:transparent;border:none;padding:0;}
+#contact input,#contact textarea{background:rgba(0,0,0,0.35);border:1px solid rgba(0,212,255,0.18);color:white;padding:12px;border-radius:8px;outline:none;font-size:15px;transition:0.25s;}
+#contact input:focus,#contact textarea:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,212,255,0.12);transform:translateY(-2px);}
+#contact button{background:var(--accent);color:#000;padding:12px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;}
+#contact button:hover{background:#00aee0;transform:translateY(-3px);box-shadow:var(--card-glow);}
+
+
+
+/* Glowing effect on focus for inputs and textarea */
+#contact input, #contact textarea {
+  transition: 0.3s all ease;
+  border: 1px solid rgba(0,212,255,0.18);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  outline: none;
+}
+
+#contact input:focus, #contact textarea:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 12px #00d4ff, 0 0 20px rgba(0,212,255,0.35);
+  transform: translateY(-2px);
+}
+
+
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #7325b9, #440f81,#3a0762);
+  color: #e8f9ff;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4);
+}
+
+footer a {
+  color: #7325b9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+
+/* view all team btn */
+.view-btn{background:var(--accent);color:#000;padding:12px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:700;box-shadow:var(--card-glow);}
+
+/* chatbot */
+#chatbot{position:fixed;bottom:22px;right:22px;background:var(--accent);color:#000;border-radius:12px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:95;font-size:28px;box-shadow:0 14px 40px rgba(0,212,255,0.35);transition:transform .12s;}
+#chatbot:hover{transform:translateY(-6px);box-shadow:var(--card-glow-strong);}
+#chatWindow{display:none;position:fixed;bottom:100px;right:22px;width:300px;height:420px;background:rgba(6,10,18,0.98);border:1px solid rgba(0,212,255,0.12);border-radius:12px;z-index:95;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,0.6);}
+#chatHeader{background:var(--accent);color:#000;padding:12px;font-weight:bold;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+#chatHeader .title{flex:1;text-align:center; font-weight:800;}
+#chatHeader .close-chat{background:transparent;border:none;font-size:18px;cursor:pointer;padding:6px 10px;}
+#chatMessages{flex:1;overflow-y:auto;padding:12px;color:#eee;font-size:14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent);}
+#chatInput{display:flex;border-top:1px solid rgba(255,255,255,0.03);padding:10px;gap:8px;}
+#chatInput input{flex:1;border:none;padding:10px;background:#0f1720;color:white;border-radius:8px;outline:none;}
+#chatInput button{background:var(--accent);border:none;padding:10px;border-radius:8px;cursor:pointer;color:#000;font-weight:bold;}
+.quick-questions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;padding:6px;}
+.quick-questions button{background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.18);color:white;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;transition:0.2s;}
+.msg-user{align-self:flex-end;background:rgba(0,212,255,0.12);color:#000;padding:8px 12px;border-radius:12px;max-width:85%;}
+.msg-bot{align-self:flex-start;background:rgba(0,255,128,0.08);color:#eafaf1;padding:8px 12px;border-radius:12px;max-width:85%;}
+.success-check{display:inline-block;margin-left:8px;color:#0f0;font-size:18px;animation:pop 0.45s ease;}
+@keyframes pop{0%{transform:scale(0);}100%{transform:scale(1);}}
+
+/* thank modal */
+#thankModal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:200;}
+#thankModal .modal-card{background:rgba(255,255,255,0.03);border:1px solid rgba(0,212,255,0.12);padding:30px;border-radius:12px;text-align:center;max-width:420px;backdrop-filter:blur(6px);}
+#thankModal .close-btn{background:var(--accent);color:#000;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:bold;}
+
+/* fade-in on scroll helper */
+.fade{opacity:0; transform:translateY(25px); transition:all .8s ease;}
+.fade.show{opacity:1; transform:translateY(0);}
+
+/* small utilities */
+.center {text-align:center}
+.kicker { color: var(--muted); font-weight:700; margin-bottom:6px; }
+
+/* responsive */
+@media (max-width:920px){
+  header h1{font-size:2.4rem}
+  .mv-box{width:100%}
+  .service-box,.project-box,.tool-box{width:100%}
+  #chatWindow{right:10px;width:320px;height:480px;}
+  nav{padding:6px 10px}
+  .header-inner{padding:18px}
+}
+@media (max-width:520px){
+  .logo-area h1{font-size:16px}
+  .header-inner{padding:14px}
+  header{padding:80px 12px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor--outline" id="cursorOutline"></div>
+<!-- a few small trail dots we animate in JS for soft effect -->
+<div id="trailHolder"></div>
+
+<!-- background overlay -->
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="logo-area">
+    <img src="images/influx.jpeg" alt="Influx AI Logo" onerror="this.style.display='none'">
+    <h1>Influx AI</h1>
+  </div>
+
+  <ul>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#team">Team</a>
+    <a href="#services">Services</a>
+    <a href="#tools">Tools</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </ul>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- MOBILE OVERLAY MENU -->
+<div id="navOverlay" aria-hidden="true">
+  <i id="closeMenu" class="fas fa-times" title="Close menu"></i>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#team">Team</a>
+  <a href="#services">Services</a>
+  <a href="#tools">Tools</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HERO / HEADER -->
+  <header id="home" class="fade">
+    <div class="header-inner center">
+      <h1>Ease built for you with AI and Technology</h1>
+      <p>Influx AI — innovation-driven solutions for automation, engineering and intelligent systems.</p>
+
+      <div class="header-cta">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+        <a href="#portfolio" style="color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px">View Portfolio →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="fade">
+    <div class="section-inner">
+      <h2>About Us</h2>
+      <div class="info-box">
+        <strong>Influx AI</strong> is an innovation-driven company specializing in AI, Engineering, Automation, and Full Stack Web Development. We build practical solutions that empower organizations and end-users.
+      </div>
+
+      <div class="mission-vision">
+        <div class="mv-box">
+          <h3>Our Mission</h3>
+          <p>To empower businesses and individuals with AI-driven automation and smart solutions that redefine efficiency and transparency.</p>
+        </div>
+        <div class="mv-box">
+          <h3>Our Vision</h3>
+          <p>To lead global innovation through scalable, sustainable, and intelligent tech ecosystems that inspire the next generation of thinkers and creators.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Laptop Screen Animation -->
+<section class="laptop-section">
+  <div class="laptop">
+    <div class="screen">
+      <pre class="code-text"></pre>
+    </div>
+    <div class="keyboard"></div>
+  </div>
+</section>
+
+
+  <!-- TEAM -->
+  <section id="team" class="fade">
+    <div class="section-inner">
+      <h2>Meet The Team</h2>
+      <div class="team" id="founders">
+        <div class="member">
+          <img src="images/Umar.jpeg" alt="Muhammad Umar">
+          <h3>Muhammad Umar</h3>
+          <p>Founder</p>
+          <div class="social-links" style="margin-top:10px;">
+            <a href="mailto:engr.umar987@gmail.com" target="_blank" aria-label="email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/muhammad-umar-023539254/" target="_blank" aria-label="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="member">
+          <img src="images/Ahsan.jpeg" alt="Ahsan Kamran">
+          <h3>Ahsan Kamran</h3>
+          <p>Co-Founder</p>
+          <div class="social-links" style="margin-top:10px;">
+            <a href="mailto:ahsan.kamran@email.com" target="_blank" aria-label="email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/ahsan-kamran" target="_blank" aria-label="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team" id="restOfTeam" style="display:none; margin-top:18px;">
+        
+ 
+
+
+         
+        
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button id="viewAllBtn" class="view-btn" aria-expanded="false">View All Team</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="fade">
+    <div class="section-inner">
+      <h2>Our Services</h2>
+      <div class="services">
+        <div class="service-box" tabindex="0"><h4>Engineering Solutions</h4><p>Custom hardware, IoT devices & industrial control systems.</p></div>
+        <div class="service-box" tabindex="0"><h4>Automation</h4><p>Smart AI-based automation for homes & industries.</p></div>
+        <div class="service-box" tabindex="0"><h4>AI / ML</h4><p>Predictive analytics, intelligent bots, and deep learning models.</p></div>
+        <div class="service-box" tabindex="0"><h4>Full Stack Development</h4><p>Complete frontend & backend solutions using modern frameworks.</p></div>
+        <div class="service-box" tabindex="0"><h4>Architect</h4><p>Innovative and sustainable architectural design for modern infrastructure.</p></div>
+        <div class="service-box" tabindex="0"><h4>Custom Apps</h4><p>Tailored mobile and web applications built to your unique business needs.</p></div>
+        <div class="service-box" tabindex="0"><h4>Chatbots & APIs</h4><p>Conversational bots, integrated systems, and powerful API solutions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="fade">
+    <div class="section-inner">
+      <h2>Tools We Are Expert In</h2>
+      <div class="tools-grid">
+        <div class="tool-box" tabindex="0"><h4>MATLAB</h4><p>Numerical computing, prototyping, signal & control systems.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Visual Studio</h4><p>IDE for .NET, C++, and large-scale apps.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Docker</h4><p>Containerization for consistent deployments.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Python</h4><p>Data science, ML, backend services, scripting.</p></div>
+        <div class="tool-box" tabindex="0"><h4>AutoCAD</h4><p>Precision CAD for civil and mechanical designs.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Proteus</h4><p>Embedded systems simulation and PCB prototyping.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Linux</h4><p>Server administration, shell scripting & automation.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Sublime Text</h4><p>Lightweight, fast code editing.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Vim</h4><p>Modal editing for power users and quick dev workflows.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Git</h4><p>Version control and branching best practices.</p></div>
+        <div class="tool-box" tabindex="0"><h4>GitHub</h4><p>Repo hosting, CI, PR-driven workflows.</p></div>
+        <div class="tool-box" tabindex="0"><h4>API</h4><p>Design, implement and document REST/GraphQL APIs.</p></div>
+        <div class="tool-box" tabindex="0"><h4>Cursor</h4><p>Editor integrations, productivity tooling (Cursor reference).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="fade">
+    <div class="section-inner">
+      <h2>Our Portfolio</h2>
+      <div class="portfolio">
+        <div class="project-box"><h3>Smart Energy System</h3><p>Real-time energy monitoring, optimization & predictive load balancing for industrial sites.</p></div>
+        <div class="project-box"><h3>AI Predictive Dashboard</h3><p>Operational forecasting and anomaly detection for enterprise data.</p></div>
+        <div class="project-box"><h3>Blockchain Identity System</h3><p>Decentralized identity prototype using smart contracts for secure authentication.</p></div>
+        <div class="project-box"><h3>IoT Energy Monitor</h3><p>Embedded IoT system to log and optimize power usage across distributed assets.</p></div>
+        <div class="project-box"><h3>Influx Suite</h3><p>Full stack platform for client management, dashboards and automation controls.</p></div>
+        <div class="project-box"><h3>Smart Road Cat-Eyes  </h3><p>Energy-harvesting cat-eyes for road lighting and remote fault monitoring.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade">
+    <div class="section-inner">
+      <h2>Contact Us</h2>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <h3>Get in touch</h3>
+          <p>Have a project, question or collaboration idea? Send us a message — we reply fast.</p>
+          <div class="detail"><i class="fas fa-envelope"></i> <strong style="margin-left:8px">influxai.hr@gmail.com</strong></div>
+          <div class="detail"><i class="fas fa-phone"></i> <strong style="margin-left:8px">+92 302 5801956</strong></div>
+          <div class="detail"><i class="fas fa-map-marker-alt"></i> <strong style="margin-left:8px">Wah Cantt / Islamabad, Pakistan</strong></div>
+          <div class="detail"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/company/ai-influx/" target="_blank" style="color:#00d4ff; text-decoration:none; margin-left:8px;">linkedin.com/company/ai-influx</a></div>
+          <p style="margin-top:10px;color:#bfefff;font-size:13px;">We usually respond within 12 hours.</p>
+        </div>
+
+        <div class="contact-card">
+
+
+      <!-- SEND A MESSAGE -->
+<div class="glass" style="flex:1;min-width:280px;max-width:550px;padding:30px;border-radius:15px;">
+  <h3 style="margin-bottom:20px;color:var(--accent);">Send a Message</h3>
+
+  <form id="contactForm" action="https://formsubmit.co/influxai.hr@gmail.com" method="POST" novalidate>
+    <input type="text" name="name" id="cf_name" placeholder="Your Name" required
+      style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;outline:none;margin-bottom:10px;">
+    
+    <input type="email" name="email" id="cf_email" placeholder="Your Email" required
+      style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;outline:none;margin-bottom:10px;">
+    
+    <input type="text" name="interest" id="cf_interest" placeholder="Area of Interest (free choice)"
+      style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;outline:none;margin-bottom:10px;">
+    
+    <textarea name="message" id="cf_message" rows="6" placeholder="Message" required
+      style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;outline:none;resize:none;margin-bottom:15px;"></textarea>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button type="submit" id="contactSubmit"
+        style="flex:1;padding:12px;border:none;border-radius:10px;background:#00c4ff;color:#fff;font-size:1em;cursor:pointer;transition:0.3s;">
+        Send Message
+      </button>
+      <span id="contactStatus" style="color:#bfefff;font-size:13px;"></span>
+    </div>
+  </form>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Influx AI — Ease built for you with AI and Technology</footer>
+</div>
+
+<!-- Thank-you modal -->
+<div id="thankModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <h2>Message Sent</h2>
+    <p>Thank you — your message has been delivered. We'll reply soon.</p>
+    <button class="close-btn" id="thankClose">Close</button>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot" title="Open assistant" aria-label="Open assistant">💬</div>
+
+<div id="chatWindow" role="dialog" aria-label="Influx AI Assistant" aria-hidden="true">
+  <div id="chatHeader">
+    <button class="close-chat" id="closeChatBtn" title="Close">✕</button>
+    <div class="title">Influx AI Assistant</div>
+    <div style="width:36px"></div>
+  </div>
+
+  <div id="chatMessages" aria-live="polite" style="padding:12px;">
+    <div class="msg-bot">👋 Hi! I'm Influx AI Assistant. How can I help you?</div>
+    <div class="quick-questions" style="padding:6px;">
+      <button data-q="what is influx ai">What is Influx AI?</button>
+      <button data-q="show services">Show our services</button>
+      <button data-q="meet the team">Meet the team</button>
+      <button data-q="contact info">Contact info</button>
+      <button data-q="show portfolio">Show portfolio</button>
+      <button data-q="what tools">What tools are you expert in?</button>
+      <button data-q="how can i join influx ai">How can I join Influx AI?</button>
+      <button data-q="where are you based">Where are you based?</button>
+    </div>
+  </div>
+
+  <div id="chatInput">
+    <input type="text" id="userMessage" placeholder="Type your message..." aria-label="Type your message">
+    <button id="sendBtn" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+
+
+
+/* -----------------------
+   Elements
+   ----------------------- */
+const menuToggle = document.getElementById('menuToggle'),
+      navOverlay = document.getElementById('navOverlay'),
+      closeMenu = document.getElementById('closeMenu'),
+      viewAllBtn = document.getElementById('viewAllBtn'),
+      restOfTeam = document.getElementById('restOfTeam'),
+      faders = document.querySelectorAll('.fade'),
+      contactForm = document.getElementById('contactForm'),
+      thankModal = document.getElementById('thankModal'),
+      thankClose = document.getElementById('thankClose'),
+      chatbot = document.getElementById('chatbot'),
+      chatWindow = document.getElementById('chatWindow'),
+      chatMessages = document.getElementById('chatMessages'),
+      userInput = document.getElementById('userMessage'),
+      sendBtn = document.getElementById('sendBtn'),
+      closeChatBtn = document.getElementById('closeChatBtn'),
+      cursor = document.getElementById('cursor'),
+      cursorOutline = document.getElementById('cursorOutline'),
+      trailHolder = document.getElementById('trailHolder');
+
+/* -----------------------
+   Mobile menu
+   ----------------------- */
+menuToggle && (menuToggle.onclick = ()=>navOverlay.classList.add('active'));
+closeMenu && (closeMenu.onclick = ()=>navOverlay.classList.remove('active'));
+navOverlay.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>navOverlay.classList.remove('active')));
+
+/* -----------------------
+   View All Team toggle
+   ----------------------- */
+viewAllBtn && viewAllBtn.addEventListener('click', () => {
+  const expanded = viewAllBtn.getAttribute('aria-expanded') === 'true';
+  if (!expanded) {
+    restOfTeam.style.display = 'flex';
+    viewAllBtn.textContent = 'Hide Team';
+    viewAllBtn.setAttribute('aria-expanded','true');
+  } else {
+    restOfTeam.style.display = 'none';
+    viewAllBtn.textContent = 'View All Team';
+    viewAllBtn.setAttribute('aria-expanded','false');
+  }
+});
+
+/* -----------------------
+   Scroll-triggered fade-in
+   ----------------------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold: 0.18 });
+
+faders.forEach(f=>observer.observe(f));
+
+/* -----------------------
+   Parallax background (mouse + scroll)
+   ----------------------- */
+(function(){
+  // subtle parallax by altering background-position on mousemove & scroll
+  const body = document.body;
+  let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX - cx) / cx; // -1..1
+    const y = (e.clientY - cy) / cy;
+    // adjust background-position coordinate offsets
+    const posX = 50 + x * 2; // left-right small move
+    const posY = 50 + y * 1.5;
+    body.style.backgroundPosition = `${posX}% ${posY}%`;
+  });
+
+  window.addEventListener('scroll', ()=>{
+    const s = window.scrollY;
+    const shift = Math.min(s / 1000 * 6, 6); // max shift
+    body.style.backgroundPosition = `50% ${50 + shift}%`;
+    // also slightly adjust overlay darkness on scroll
+    const overlay = document.querySelector('.bg-overlay');
+    if(overlay) overlay.style.opacity = (1 - Math.min(window.scrollY / 1200, 0.45)).toString();
+  });
+})();
+
+/* -----------------------
+   Custom cursor + trail
+   ----------------------- */
+(function(){
+  // make small trail dots
+  const trails = [];
+  for(let i=0;i<6;i++){
+    const dot = document.createElement('div');
+    dot.className = 'cursor-trail';
+    dot.style.opacity = String(0.05 + i*0.12);
+    dot.style.left = '-100px';
+    dot.style.top = '-100px';
+    trailHolder.appendChild(dot);
+    trails.push({el:dot,x:-100,y:-100});
+  }
+
+  let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+  let outlineX = mouseX, outlineY = mouseY;
+  const speed = 0.12;
+
+  window.addEventListener('mousemove', (e)=>{
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = (mouseX) + 'px';
+    cursor.style.top = (mouseY) + 'px';
+    cursorOutline.style.left = mouseX + 'px';
+    cursorOutline.style.top = mouseY + 'px';
+  });
+
+  // animate trail
+  function animateTrail(){
+    let tx = mouseX, ty = mouseY;
+    for(let i=0;i<trails.length;i++){
+      const t = trails[i];
+      t.x += (tx - t.x) * (0.14 + i*0.02);
+      t.y += (ty - t.y) * (0.14 + i*0.02);
+      t.el.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      tx = t.x; ty = t.y;
+    }
+    // outline easing
+    outlineX += (mouseX - outlineX) * (speed);
+    outlineY += (mouseY - outlineY) * (speed);
+    cursorOutline.style.transform = `translate(-50%, -50%) translate(${outlineX - mouseX}px, ${outlineY - mouseY}px) scale(1)`;
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  // interactions: hide cursor when over inputs
+  const interactive = 'a, button, input, textarea, select, .service-box, .project-box, .tool-box';
+  document.querySelectorAll(interactive).forEach(el=>{
+    el.addEventListener('mouseenter', ()=> {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1.8)';
+      cursor.style.opacity = '0.95';
+      cursorOutline.style.transform += ' scale(0.95)';
+    });
+    el.addEventListener('mouseleave', ()=> {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      cursor.style.opacity = '0.9';
+    });
+  });
+
+  // hide native cursor for a nicer effect
+  document.documentElement.style.cursor = 'none';
+})();
+
+/* -----------------------
+   Contact form submit
+   ----------------------- */
+// NOTE: Change `endpoint` below to your server API endpoint if you have one (recommended).
+// Example: const endpoint = '/api/contact' (and handle on your server).
+// If you want to use FormSubmit, set endpoint to
+// 'https://formsubmit.co/ajax/influxai.hr@gmail.com'
+const endpoint = '/api/contact'; // <-- replace with your endpoint or formsubmit URL
+
+if(contactForm){
+  contactForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = document.getElementById('contactSubmit');
+    const status = document.getElementById('contactStatus');
+    if(btn){ btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = ''; }
+    try{
+      const payload = {
+        name: document.getElementById('cf_name').value.trim(),
+        email: document.getElementById('cf_email').value.trim(),
+        interest: document.getElementById('cf_interest').value.trim(),
+        message: document.getElementById('cf_message').value.trim()
+      };
+      // Basic validation
+      if(!payload.name || !payload.email || !payload.message){
+        alert('Please fill name, email and message.');
+        if(btn){ btn.disabled=false; btn.textContent='Send Message'; }
+        return;
+      }
+
+      // If endpoint contains 'formsubmit.co', send as FormData
+      let res;
+      if(endpoint.includes('formsubmit.co')){
+        const fd = new FormData();
+        fd.append('_subject', `New Contact Message — Influx AI Website`);
+        fd.append('name', payload.name);
+        fd.append('email', payload.email);
+        fd.append('interest', payload.interest);
+        fd.append('message', payload.message);
+        res = await fetch(endpoint, { method:'POST', headers:{'Accept':'application/json'}, body: fd });
+      } else {
+        // send JSON to your server endpoint
+        res = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
+      }
+
+      if(res && (res.ok || res.status === 200)){
+        // show modal
+        thankModal.style.display = 'flex';
+        thankModal.setAttribute('aria-hidden','false');
+        contactForm.reset();
+      } else {
+        // gracefully handle
+        const txt = res ? await res.text() : 'No response';
+        console.error('Contact submit failed', txt);
+        alert('Error sending message — please try again or email influxai.hr@gmail.com directly.');
+      }
+    }catch(err){
+      console.error('Submit failed', err);
+      alert('Failed to send message — please check your connection or email influxai.hr@gmail.com directly.');
+    } finally {
+      if(btn){ btn.disabled=false; btn.textContent='Send Message'; }
+    }
+  });
+}
+thankClose && thankClose.addEventListener('click', ()=>{ thankModal.style.display='none'; thankModal.setAttribute('aria-hidden','true'); });
+
+/* -----------------------
+   Chatbot behaviour
+   ----------------------- */
+const mapping = {
+  "what is influx ai": "Influx AI is an innovation-driven company specializing in AI,Engineering, Automation, and Full Stack Web Development.",
+  "show services": "We offer: Engineering Solutions, Automation, AI/ML, Blockchain, Web Development, and Civil Engineering.",
+  "meet the team": "Our team includes Founder & Head Engineer (Muhammad Umar), Co-Founder (Ahsan Kamran), Graphics Lead, AI Engineer, Full Stack Developer, UI/UX Designer, Marketing Head, HR Lead, Accounts Manager, Creatives Head, QA Engineer.",
+  "contact info": "Reach us at influxai.hr@gmail.com. Wah Cantt / Islamabad. We usually respond within 12–24 hours.",
+  "show portfolio": "Highlighted projects: Smart Energy System, AI Predictive Dashboard, Blockchain Identity System, IoT Energy Monitor, Influx Suite, Smart Road Cat-Eyes (FYP).",
+  "what tools": "We are expert in: MATLAB, Visual Studio, Docker, Python, AutoCAD, Proteus, Linux, Sublime Text, Vim, Git, GitHub, API design, and Cursor.",
+  "how can i join influx ai": "Send your CV and a short message to influxai.hr@gmail.com mentioning the role you are interested in — we'll review and reply.",
+  "where are you based": "We are based at Wah Cantt and FAST NUCES / Islamabad, Pakistan; we also collaborate remotely."
+};
+
+function getReply(text){
+  const t = text.toLowerCase().trim();
+  if(mapping[t]) return mapping[t];
+  if(t.includes('tool')||t.includes('tools')||t.includes('expert in')) return mapping['what tools'];
+  if(t.includes('service')||t.includes('automation')||t.includes('ai')) return mapping['show services'];
+  if(t.includes('team')||t.includes('member')||t.includes('who')) return mapping['meet the team'];
+  if(t.includes('contact')||t.includes('email')||t.includes('reach')) return mapping['contact info'];
+  if(t.includes('portfolio')||t.includes('project')) return mapping['show portfolio'];
+  if(t.includes('join')||t.includes('apply')||t.includes('work')) return mapping['how can i join influx ai'];
+  if(t.includes('where')||t.includes('based')||t.includes('location')) return mapping['where are you based'];
+  return "I'm here to help — try: 'What tools are you expert in?', 'Show services', 'Meet the team', or ask any question.";
+}
+
+/* open/close chat with smooth animation */
+chatbot.onclick = ()=> {
+  const open = chatWindow.style.display !== 'flex';
+  if(open){
+    chatWindow.style.display = 'flex';
+    chatWindow.style.opacity = 0;
+    chatWindow.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}], {duration:220, easing:'ease-out'});
+    userInput.focus();
+  } else {
+    chatWindow.style.display = 'none';
+  }
+};
+
+closeChatBtn && closeChatBtn.addEventListener('click', ()=> { chatWindow.style.display = 'none'; });
+
+function appendChat(text, who='bot'){
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.className = who === 'user' ? 'msg-user' : 'msg-bot';
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+/* send chat */
+function sendChat(){
+  const text = userInput.value.trim();
+  if(!text) return;
+  appendChat(text, 'user');
+  userInput.value = '';
+  userInput.focus();
+  // simulate bot response
+  setTimeout(()=> {
+    const reply = getReply(text);
+    appendChat(reply, 'bot');
+    const last = chatMessages.lastElementChild;
+    if(last){
+      const span = document.createElement('span');
+      span.className = 'success-check';
+      span.textContent = '✅';
+      last.appendChild(span);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  }, 450);
+}
+
+/* send button click & enter-to-send */
+sendBtn && sendBtn.addEventListener('click', sendChat);
+userInput && userInput.addEventListener('keypress', e=>{ if(e.key==='Enter'){ e.preventDefault(); sendChat(); } });
+
+/* Quick questions */
+document.querySelectorAll('.quick-questions button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const q = b.getAttribute('data-q');
+    appendChat(b.textContent,'user');
+    setTimeout(()=>{ appendChat(getReply(q),'bot'); const last = chatMessages.lastElementChild; if(last){ const s=document.createElement('span'); s.className='success-check'; s.textContent='✅'; last.appendChild(s);} chatMessages.scrollTop = chatMessages.scrollHeight; }, 300);
+  });
+});
+
+/* small accessibility: enable Enter on service/tool cards (when focused) */
+document.querySelectorAll('.service-box, .tool-box, .project-box').forEach(el=>{
+  el.addEventListener('keydown', e=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+
+/* remove "cursor: none" on small touch devices to avoid issues */
+if(('ontouchstart' in window) || navigator.maxTouchPoints > 0){
+  document.documentElement.style.cursor = '';
+  const c = document.getElementById('cursor');
+  const o = document.getElementById('cursorOutline');
+  if(c) c.style.display = 'none';
+  if(o) o.style.display = 'none';
+}
+
+// --- Close chatbot when clicking outside ---
+document.addEventListener("click", (e) => {
+  if (
+    isChatOpen &&
+    !chatWindow.contains(e.target) &&
+    !chatBtn.contains(e.target)
+  ) {
+    chatWindow.classList.remove("active");
+    isChatOpen = false;
+  }
+});
+
+</script>
+
+<script>
+const cursor = document.getElementById("cursor");
+const cursorOutline = document.getElementById("cursorOutline");
+let mouseX = 0, mouseY = 0;
+let outlineX = 0, outlineY = 0;
+
+// Increase this factor (closer to 1 = more sensitive/faster)
+const sensitivity = 0.25;
+
+document.addEventListener("mousemove", e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animate() {
+  outlineX += (mouseX - outlineX) * sensitivity;
+  outlineY += (mouseY - outlineY) * sensitivity;
+  cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+  cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const codeBlock = document.querySelector(".code-text");
+  const code = `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, World!" << endl;
+    return 0;
+}`;
+
+  let index = 0;
+  let typing = false;
+
+  function typeCode() {
+    if (index < code.length) {
+      codeBlock.innerHTML = code.slice(0, index++) + "<span class='cursor'>|</span>";
+      setTimeout(typeCode, 35);
+    } else {
+      document.querySelector(".cursor").style.animation = "blink 0.7s infinite";
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !typing) {
+      typing = true;
+      typeCode();
+    }
+  }, { threshold: 0.5 });
+
+  observer.observe(document.querySelector(".laptop-section"));
+});
+
+
+
+</script>
+
+
+
+</body>
+</html>
